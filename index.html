@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List Life Dashboard</title>
+  <!-- Inline theme script: runs synchronously before stylesheet to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('theme_dashboard');
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        // localStorage unavailable — default to light
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Theme toggle button (fixed top-right) -->
+  <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+
+  <!-- Top-level storage error banner -->
+  <div id="storage-error" class="error-banner hidden" role="alert" aria-live="polite">
+    <span class="error-message"></span>
+    <button class="error-dismiss" aria-label="Dismiss storage error">×</button>
+  </div>
+
+  <main class="dashboard-grid">
+
+    <!-- Greeting Panel -->
+    <section id="greeting-panel" class="panel" aria-label="Greeting">
+      <div id="greeting-error" class="error-banner hidden" role="alert" aria-live="polite">
+        <span class="error-message"></span>
+        <button class="error-dismiss" aria-label="Dismiss greeting error">×</button>
+      </div>
+      <div class="greeting-content">
+        <p id="greeting-time" class="greeting-time" aria-label="Current time"></p>
+        <p id="greeting-date" class="greeting-date" aria-label="Current date"></p>
+        <p id="greeting-message" class="greeting-message" aria-label="Greeting message"></p>
+      </div>
+      <div class="greeting-name-form">
+        <label for="greeting-name-input" class="sr-only">Your name</label>
+        <input
+          type="text"
+          id="greeting-name-input"
+          class="text-input"
+          placeholder="Enter your name…"
+          maxlength="50"
+          aria-label="Your name"
+          aria-describedby="greeting-name-error"
+        />
+        <div id="greeting-name-error" class="input-error hidden" role="alert" aria-live="polite"></div>
+        <button id="greeting-name-save" class="btn btn-primary" aria-label="Save name">Save Name</button>
+      </div>
+    </section>
+
+    <!-- Focus Timer Panel -->
+    <section id="timer-panel" class="panel" aria-label="Focus Timer">
+      <div id="timer-error" class="error-banner hidden" role="alert" aria-live="polite">
+        <span class="error-message"></span>
+        <button class="error-dismiss" aria-label="Dismiss timer error">×</button>
+      </div>
+      <h2 class="panel-title">Focus Timer</h2>
+      <div class="timer-duration-row">
+        <label for="timer-duration-input" class="timer-duration-label">Duration (minutes):</label>
+        <input
+          type="number"
+          id="timer-duration-input"
+          class="timer-duration-input"
+          min="1"
+          max="99"
+          value="25"
+          aria-label="Timer duration in minutes"
+          aria-describedby="timer-duration-error"
+        />
+        <div id="timer-duration-error" class="input-error hidden" role="alert" aria-live="polite"></div>
+      </div>
+      <div
+        id="timer-display"
+        class="timer-display"
+        aria-live="off"
+        aria-label="Timer display showing 25:00"
+        aria-atomic="true"
+      >25:00</div>
+      <div class="timer-controls">
+        <button id="timer-start" class="btn btn-primary" aria-label="Start timer">Start</button>
+        <button id="timer-stop" class="btn btn-secondary" aria-label="Stop timer" disabled>Stop</button>
+        <button id="timer-reset" class="btn btn-secondary" aria-label="Reset timer">Reset</button>
+      </div>
+    </section>
+
+    <!-- To-Do List Panel -->
+    <section id="todo-panel" class="panel" aria-label="To-Do List">
+      <div id="todo-error" class="error-banner hidden" role="alert" aria-live="polite">
+        <span class="error-message"></span>
+        <button class="error-dismiss" aria-label="Dismiss to-do error">×</button>
+      </div>
+      <h2 class="panel-title">To-Do List</h2>
+      <div class="todo-sort-row">
+        <label for="todo-sort" class="todo-sort-label">Sort by:</label>
+        <select id="todo-sort" class="todo-sort-select" aria-label="Sort tasks">
+          <option value="creation">Creation Order</option>
+          <option value="alpha">A → Z</option>
+          <option value="status">Status (Active first)</option>
+        </select>
+      </div>
+      <div class="todo-form">
+        <label for="todo-input" class="sr-only">New task description</label>
+        <input
+          type="text"
+          id="todo-input"
+          class="text-input"
+          placeholder="Add a new task…"
+          maxlength="500"
+          aria-label="New task description"
+          aria-describedby="todo-input-error"
+        />
+        <div id="todo-input-error" class="input-error hidden" role="alert" aria-live="polite"></div>
+        <button id="todo-add-btn" class="btn btn-primary" aria-label="Add task">Add</button>
+      </div>
+      <ul id="todo-list" class="task-list" aria-label="Task list" aria-live="polite"></ul>
+    </section>
+
+    <!-- Quick Links Panel -->
+    <section id="links-panel" class="panel" aria-label="Quick Links">
+      <div id="links-error" class="error-banner hidden" role="alert" aria-live="polite">
+        <span class="error-message"></span>
+        <button class="error-dismiss" aria-label="Dismiss links error">×</button>
+      </div>
+      <h2 class="panel-title">Quick Links</h2>
+      <div class="links-form">
+        <label for="links-label-input" class="sr-only">Link label</label>
+        <input
+          type="text"
+          id="links-label-input"
+          class="text-input"
+          placeholder="Label (e.g. GitHub)"
+          maxlength="100"
+          aria-label="Link label"
+          aria-describedby="links-label-error"
+        />
+        <div id="links-label-error" class="input-error hidden" role="alert" aria-live="polite"></div>
+        <label for="links-url-input" class="sr-only">Link URL</label>
+        <input
+          type="url"
+          id="links-url-input"
+          class="text-input"
+          placeholder="URL (https://…)"
+          maxlength="2048"
+          aria-label="Link URL"
+          aria-describedby="links-url-error"
+        />
+        <div id="links-url-error" class="input-error hidden" role="alert" aria-live="polite"></div>
+        <button id="links-add-btn" class="btn btn-primary" aria-label="Add link">Add Link</button>
+      </div>
+      <ul id="links-list" class="links-list" aria-label="Quick links list" aria-live="polite"></ul>
+    </section>
+
+  </main>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
